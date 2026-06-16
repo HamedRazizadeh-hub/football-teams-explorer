@@ -56,14 +56,14 @@ function TeamDetailsPage() {
 
   if (!teamDetails) {
     return (
-      <section>
-        <p className="mb-4 text-slate-600 dark:text-slate-300">
+      <section className="rounded-3xl border border-green-200 bg-white/90 p-6 shadow-sm dark:border-green-900 dark:bg-green-950/80">
+        <p className="mb-4 text-green-900 dark:text-green-100">
           Team details were not found.
         </p>
 
         <Link
           to="/teams"
-          className="inline-flex rounded-lg bg-brand px-5 py-3 font-medium text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="inline-flex rounded-full bg-brand px-5 py-3 font-bold text-white transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-score"
         >
           Back to teams
         </Link>
@@ -74,99 +74,136 @@ function TeamDetailsPage() {
   const { team, venue } = teamDetails;
 
   return (
-    <section>
+    <section className="space-y-8">
       <Link
         to="/teams"
-        className="mb-6 inline-flex rounded-lg border border-slate-300 px-4 py-2 font-medium transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:border-slate-700 dark:hover:bg-slate-800"
+        className="inline-flex rounded-full border border-green-300 bg-white px-5 py-3 font-bold text-green-950 transition hover:bg-green-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-score dark:border-green-700 dark:bg-green-950 dark:text-green-50 dark:hover:bg-green-900"
       >
         ← Back to teams
       </Link>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <img
-            src={team.logo}
-            alt={`${team.name} logo`}
-            className="mx-auto mb-6 h-40 w-40 object-contain"
-          />
+        <div className="rounded-3xl border border-green-200 bg-white/95 p-6 text-center shadow-sm dark:border-green-900 dark:bg-green-950/90">
+          <div className="mb-6 rounded-3xl bg-green-50 p-6 dark:bg-green-900/60">
+            <img
+              src={team.logo}
+              alt={`${team.name} logo`}
+              className="mx-auto h-40 w-40 object-contain"
+            />
+          </div>
 
-          <h1 className="mb-2 text-3xl font-bold">{team.name}</h1>
+          <h1 className="mb-3 text-3xl font-black text-slate-950 dark:text-white">
+            {team.name}
+          </h1>
 
-          <span className="mb-3 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <span className="mb-4 inline-flex rounded-full bg-green-100 px-4 py-2 text-xs font-bold text-green-800 dark:bg-green-900 dark:text-green-100">
             {team.national ? "National Team" : "Club"}
           </span>
 
-          <p className="text-slate-600 dark:text-slate-300">{team.country}</p>
+          <p className="text-green-900 dark:text-green-100">{team.country}</p>
         </div>
 
         <div className="space-y-6">
-          <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="mb-4 text-2xl font-semibold">Team information</h2>
+          <article className="rounded-3xl border border-green-200 bg-white/95 p-6 shadow-sm dark:border-green-900 dark:bg-green-950/90">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand">
+              Team details
+            </p>
+
+            <h2 className="mb-5 text-2xl font-black text-slate-950 dark:text-white">
+              Team information
+            </h2>
 
             <dl className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <dt className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
                   Code
                 </dt>
-                <dd className="font-medium">{team.code ?? "N/A"}</dd>
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
+                  {team.code ?? "N/A"}
+                </dd>
               </div>
 
-              <div>
-                <dt className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
                   Founded
                 </dt>
-                <dd className="font-medium">{team.founded ?? "N/A"}</dd>
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
+                  {team.founded ?? "N/A"}
+                </dd>
               </div>
 
-              <div>
-                <dt className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
                   Type
                 </dt>
-                <dd className="font-medium">
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
                   {team.national ? "National Team" : "Club"}
+                </dd>
+              </div>
+
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
+                  Country
+                </dt>
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
+                  {team.country}
                 </dd>
               </div>
             </dl>
           </article>
 
-          <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="mb-4 text-2xl font-semibold">Venue information</h2>
+          <article className="rounded-3xl border border-green-200 bg-white/95 p-6 shadow-sm dark:border-green-900 dark:bg-green-950/90">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-brand">
+              Stadium details
+            </p>
+
+            <h2 className="mb-5 text-2xl font-black text-slate-950 dark:text-white">
+              Venue information
+            </h2>
 
             {venue.image && (
               <img
                 src={venue.image}
                 alt={`${venue.name} stadium`}
-                className="mb-5 h-64 w-full rounded-xl object-cover"
+                className="mb-5 h-64 w-full rounded-2xl object-cover"
               />
             )}
 
             <dl className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <dt className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
                   Stadium
                 </dt>
-                <dd className="font-medium">{venue.name || "N/A"}</dd>
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
+                  {venue.name || "N/A"}
+                </dd>
               </div>
 
-              <div>
-                <dt className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
                   City
                 </dt>
-                <dd className="font-medium">{venue.city || "N/A"}</dd>
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
+                  {venue.city || "N/A"}
+                </dd>
               </div>
 
-              <div>
-                <dt className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
                   Capacity
                 </dt>
-                <dd className="font-medium">{venue.capacity ?? "N/A"}</dd>
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
+                  {venue.capacity ?? "N/A"}
+                </dd>
               </div>
 
-              <div>
-                <dt className="text-sm text-slate-500 dark:text-slate-400">
+              <div className="rounded-2xl bg-green-50 p-4 dark:bg-green-900/60">
+                <dt className="text-sm font-medium text-green-700 dark:text-green-200">
                   Surface
                 </dt>
-                <dd className="font-medium">{venue.surface ?? "N/A"}</dd>
+                <dd className="mt-1 font-bold text-green-950 dark:text-white">
+                  {venue.surface ?? "N/A"}
+                </dd>
               </div>
             </dl>
           </article>

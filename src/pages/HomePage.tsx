@@ -139,35 +139,21 @@ function HomePage() {
                   <div className="absolute right-4 top-1/2 h-28 w-16 -translate-y-1/2 border-2 border-white/70" />
 
                   <div className="absolute left-8 top-8 rounded-xl bg-white/95 px-4 py-3 text-slate-900 shadow">
-                    <p className="text-xs font-semibold uppercase text-brand">
-                      Result
-                    </p>
-
                     <p className="text-sm font-bold">Italy</p>
 
                     <p className="text-xs text-slate-600">National Team</p>
                   </div>
 
                   <div className="absolute bottom-8 right-8 rounded-xl bg-white/95 px-4 py-3 text-slate-900 shadow">
-                    <p className="text-xs font-semibold uppercase text-brand">
-                      Club
-                    </p>
-
                     <p className="text-sm font-bold">Juventus</p>
 
-                    <p className="text-xs text-slate-600">Country: Italy</p>
+                    <p className="text-xs text-slate-600">Club · Italy</p>
                   </div>
                 </div>
               </div>
 
-              <p className="mb-6 text-center text-sm font-medium text-slate-500 dark:text-green-200">
-                Built in 2026 · HackYourFuture Frontend Week 7 Project
-              </p>
-
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-green-200 p-5 dark:border-green-800">
-                  <p className="mb-2 text-sm font-semibold text-brand">01</p>
-
                   <h3 className="mb-2 text-lg font-semibold">Search by name</h3>
 
                   <p className="text-sm leading-6 text-slate-600 dark:text-green-100">
@@ -177,8 +163,6 @@ function HomePage() {
                 </div>
 
                 <div className="rounded-2xl border border-green-200 p-5 dark:border-green-800">
-                  <p className="mb-2 text-sm font-semibold text-brand">02</p>
-
                   <h3 className="mb-2 text-lg font-semibold">View team info</h3>
 
                   <p className="text-sm leading-6 text-slate-600 dark:text-green-100">
