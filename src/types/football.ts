@@ -22,3 +22,15 @@ export interface TeamResponseItem {
   team: Team;
   venue: Venue;
 }
+
+export interface ApiFootballResponse<T> {
+  get: string;
+  parameters: Record<string, string>;
+  errors: string[] | Record<string, string>;
+  results: number;
+  paging: {
+    current: number;
+    total: number;
+  };
+  response: T;
+}
