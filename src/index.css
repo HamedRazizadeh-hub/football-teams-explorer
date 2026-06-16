@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-brand: #2563eb;
+  --color-brand: #16a34a;
+  --color-brand-dark: #15803d;
+  --color-pitch: #dcfce7;
+  --color-pitch-dark: #052e16;
+  --color-stadium: #022c22;
+  --color-line: #bbf7d0;
+  --color-score: #facc15;
 }

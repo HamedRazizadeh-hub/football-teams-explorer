@@ -16,7 +16,8 @@ function App() {
 
   return (
     <div className={isDarkMode ? "dark" : ""}>
-      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <div className="min-h-screen bg-gradient-to-br from-pitch via-white to-green-50 text-slate-950 transition-colors duration-300 dark:from-stadium dark:via-pitch-dark dark:to-black dark:text-green-50">
+        {" "}
         <Routes>
           <Route
             path="/"

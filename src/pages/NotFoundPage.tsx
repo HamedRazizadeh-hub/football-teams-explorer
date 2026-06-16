@@ -11,7 +11,7 @@ function NotFoundPage() {
 
       <Link
         to="/"
-        className="inline-flex rounded-lg bg-brand px-5 py-3 font-medium text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="inline-flex rounded-lg bg-brand px-5 py-3 font-medium text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         Go back home
       </Link>
