@@ -9,7 +9,7 @@ The app uses API-Football to fetch team data and shows useful information such a
 Vercel URL:
 
 ```txt
-Add your Vercel live URL here
+https://football-teams-explorer.vercel.app/
 ```
 
 ## GitHub Repository
